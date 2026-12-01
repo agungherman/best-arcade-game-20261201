@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUMEN DRIFT — an original arcade arena shooter</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gameCanvas" width="1280" height="800"></canvas>
+
+    <!-- Arcade HUD: score across the top, lives in the top-left corner,
+         wave number in the top-right corner. -->
+    <div id="hud">
+      <div id="hudLives" class="hud-corner" aria-label="lives"></div>
+      <div id="hudScore">
+        <div id="hudScoreLabel">SCORE</div>
+        <div id="hudScoreValue">0</div>
+        <div id="hudCombo"></div>
+      </div>
+      <div id="hudWave" class="hud-corner" aria-label="wave"></div>
+    </div>
+    <div id="hudPower" aria-label="active power-up"></div>
+
+    <!-- Start screen: title, one-line rules, start button. -->
+    <div id="startOverlay" class="overlay">
+      <h1 class="game-title">LUMEN&nbsp;DRIFT</h1>
+      <p class="tagline">Harvest the light. Dodge the thorns.</p>
+      <div class="rules">
+        <p><b>WASD / arrows</b> — drift &nbsp;·&nbsp; <b>Mouse</b> — aim &nbsp;·&nbsp; <b>Click / Space</b> — fire</p>
+        <p>Blast thorn motes, gather glowspores, chain close kills for combo pay.</p>
+        <p>Touch: drag to drift, your Lumen auto-fires at the nearest thorn.</p>
+        <p>Survive the wave. Grab power-ups. Three lives — make them count.</p>
+      </div>
+      <button id="startBtn" class="big-btn" type="button">▶ &nbsp;START DRIFT</button>
+      <p class="fineprint">An original arcade game · sound on for the full drift</p>
+    </div>
+
+    <!-- Game over: final score, best wave, instant restart. -->
+    <div id="gameOverOverlay" class="overlay hidden">
+      <h1 class="game-title small">DRIFT&nbsp;OVER</h1>
+      <p class="tagline">The garden dims — but the light remembers.</p>
+      <div id="finalStats">
+        <div class="final-row"><span>FINAL SCORE</span><b id="finalScore">0</b></div>
+        <div class="final-row"><span>WAVE REACHED</span><b id="finalWave">1</b></div>
+        <div class="final-row"><span>THORNS BLASTED</span><b id="finalKills">0</b></div>
+        <div class="final-row"><span>BEST COMBO</span><b id="finalCombo">×1</b></div>
+        <div class="final-row"><span>BEST SCORE</span><b id="finalBest">0</b></div>
+      </div>
+      <button id="restartBtn" class="big-btn" type="button">↻ &nbsp;DRIFT AGAIN (R)</button>
+      <p class="fineprint">Press R or tap the button — restart is instant</p>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <script src="src/config.js"></script>
+  <script src="src/random.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/render.js"></script>
+  <script src="src/shots.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
